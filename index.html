@@ -1139,6 +1139,8 @@ body { min-width: 1120px; }
 .模式产品标::before,.模式产品标::after { content:""; position:absolute; background:#fff; border-radius:3px; opacity:.96; }
 .模式产品标::before { width:9px; height:9px; left:8px; top:8px; box-shadow: 11px 0 0 rgba(255,255,255,.72),0 11px 0 rgba(255,255,255,.72); }
 .模式产品标::after { width:9px; height:9px; right:6px; bottom:6px; }
+.模式产品标.demo态::before,.模式产品标.demo态::after{ display:block !important; }
+.模式产品标.demo态 img { display:none !important; }
 .模式产品名 { font-size:15px; font-weight:750; color:#172033; letter-spacing:.2px; }
 .模式产品副 { margin-top:2px; font-size:11px; color:#94a3b8; }
 .模式切换 { display:flex; align-items:center; gap:4px; padding:4px; border:1px solid #e2e8f0; background:#f5f7fa; border-radius:11px; }
@@ -5266,8 +5268,13 @@ function 切换展示模式(mode){
   _关闭模式残留层();
   if(mode==='formal'){ _应用正式导航(mode); _清理正式文案(document.body); }
   else { _恢复演示文案(); _应用正式导航(mode); }
-  // demo 模式隐藏正式态 logo
-  document.querySelectorAll('.正式导航品牌图').forEach(function(el){ el.style.display = (mode==='formal') ? '' : 'none'; });
+  // demo 模式下隐藏所有正式部署专属 logo / 品牌元素；formal 强制恢复
+  var 正式导航壳 = document.querySelector('.正式导航壳');
+  if(正式导航壳) 正式导航壳.style.display = (mode==='formal') ? '' : 'none';
+  document.querySelectorAll('.正式导航品牌图, .模式产品标 img').forEach(function(el){ el.style.display = (mode==='formal') ? '' : 'none'; });
+  // 顶栏 icon demo 模式用纯装饰替代（保持视觉连贯）
+  var 标 = document.querySelector('.模式产品标');
+  if(标){ if(mode==='demo'){ 标.classList.add('demo态'); } else { 标.classList.remove('demo态'); } }
   var target=window._模式页面记忆[mode] || (mode==='formal'?'0.1':'1');
   if(mode==='formal' && ['1','2','3','6.1','6.2','6.3'].indexOf(String(target))>=0) target='0.1';
   切换页面(target);
