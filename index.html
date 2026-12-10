@@ -1,4 +1,4 @@
-﻿<script type="text/plain" data-ai-only>
+<script type="text/plain" data-ai-only>
 # 基建管理系统
 
 > 依据 2026-12-09 基建管理系统需求讨论会逐字稿整理。本文只写会议已明确的主线业务，评级具体打分规则、红黄绿阈值、外部取数口径等尚未确认的信息不进入正文，待业务方确认后补入。B 端管理后台原型由本工作流 v2 脚手架生成，系统无 C 端用户页面。
@@ -1755,7 +1755,7 @@ body[data-view-mode="formal"] .field-select { min-height:38px; border:1px solid 
     <span><span class="模式产品名">基建管理系统</span><span class="模式产品副">基础资源与业务调配平台</span></span>
   </div>
   <div class="模式切换" role="tablist" aria-label="页面展示模式">
-    <button id="模式按钮_demo" class="模式按钮" role="tab" aria-selected="false" onclick="切换展示模式('demo')">演示稿</button>
+    <button id="模式按钮_demo" class="模式按钮" role="tab" aria-selected="false" onclick="切换展示模式('demo')">演示逻辑</button>
     <button id="模式按钮_formal" class="模式按钮 激活" role="tab" aria-selected="true" onclick="切换展示模式('formal')">正式部署</button>
   </div>
   <div class="模式状态"><span class="模式状态点"></span><span id="模式说明">一期部署预览</span><span id="模式状态标签" class="模式状态标签">正式视图</span></div>
@@ -5266,6 +5266,8 @@ function 切换展示模式(mode){
   _关闭模式残留层();
   if(mode==='formal'){ _应用正式导航(mode); _清理正式文案(document.body); }
   else { _恢复演示文案(); _应用正式导航(mode); }
+  // demo 模式隐藏正式态 logo
+  document.querySelectorAll('.正式导航品牌图').forEach(function(el){ el.style.display = (mode==='formal') ? '' : 'none'; });
   var target=window._模式页面记忆[mode] || (mode==='formal'?'0.1':'1');
   if(mode==='formal' && ['1','2','3','6.1','6.2','6.3'].indexOf(String(target))>=0) target='0.1';
   切换页面(target);
